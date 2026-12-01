@@ -14,7 +14,7 @@ a{color:#291647}a:hover{color:#8f48d5}
 .sec{scroll-margin-top:96px}
 .hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:start}
 .hero-scroll{padding-bottom:40px}
-.hero-media{position:sticky;top:120px;align-self:start;height:min(628px, 960px)}
+.hero-media{position:sticky;top:20px;align-self:start;height:min(628px, 960px)}
 @container page (max-width:899px){
 .hero-row{grid-template-columns:1fr}
 .hero-media{position:relative;top:0;order:-1;height:420px !important}
@@ -95,7 +95,7 @@ body{background:#e4dcee;overflow:hidden}
       </nav>
       <h1 class="h1" style="margin: 14px 0 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 78px; line-height: 1.05; letter-spacing: -0.01em">Accounting and Finance</h1>
       <p style="margin: 40px 0 0; font-size: 35px; font-weight: 500; line-height: 1.2">BA (Hons)</p>
-      <p style="margin: 48px 0 0; font-size: 20px; font-weight: 500; line-height: 1.6">From balance sheets to bold solutions.</p>
+      
       <p style="margin: 12px 0 0; font-size: 18px; font-weight: 500; line-height: 1.6">Launch your finance career with a degree that looks beyond the spreadsheets. We'll equip you with professional qualifications while developing the human skills that employers truly value. Our award-nominated programme balances technical expertise with real-world application.</p>
       <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 48px">
         <a href="#apply" style="min-height: 60px; padding: 0 22px; border-radius: 5px; background: #291647; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">{{ applyLabel }} <span aria-hidden="true">→</span></a>
@@ -108,6 +108,7 @@ body{background:#e4dcee;overflow:hidden}
           <div>
             <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase">{{ f.label }}</dt>
             <dd style="margin: 8px 0 0; font-size: 24px; font-weight: 500; line-height: 1.4; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="white-space: pre-line">{{ f.value }}</span><sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #d4ef70; color: #291647; font-size: 12px; font-weight: 600">To confirm</span></sc-if></dd>
+            <sc-if value="{{ f.hasLink }}" hint-placeholder-val="{{ false }}"><a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: #291647; font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">{{ f.linkText }} <span aria-hidden="true">→</span></a></sc-if>
           </div>
         </sc-for>
       </dl>
@@ -121,7 +122,7 @@ body{background:#e4dcee;overflow:hidden}
       </a>
     </div>
 
-    <div class="hero-media" style="border-radius: 15px; overflow: hidden; background: #8f48d5">
+    <div class="hero-media" style="{{ heroMediaStyle }}">
       <img src="images/hero.jpg" alt="Two students walking past a stone wall on campus" style="width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block">
       <button type="button" aria-label="Play video" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border: 0; border-radius: 5px; background: #291647; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#ffffff"></path></svg></button>
     </div>
@@ -167,33 +168,33 @@ body{background:#e4dcee;overflow:hidden}
     <h2 id="why-h" class="h2 h2-content" style="margin: 0 0 48px; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.1">Why choose Winchester</h2>
     <div class="cols-6" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 20px">
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" d="M16 80 V60 H36 V40 H56 V80 Z"/><rect fill="#632da8" x="56" y="20" width="24" height="60"/></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" d="M16 80 V60 H36 V40 H56 V80 Z"></path><rect fill="#632da8" x="56" y="20" width="24" height="60"></rect></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">Fast-track to qualification</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">Get a head start on your professional journey with our maximum 9 ACCA exemptions.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" fill-rule="evenodd" d="M18 80 a30 30 0 0 1 60 0 Z M31 80 a17 17 0 0 1 34 0 Z"/><path fill="#632da8" d="M37 80 a11 11 0 0 1 22 0 Z"/><circle fill="#632da8" cx="48" cy="28" r="13"/></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" fill-rule="evenodd" d="M18 80 a30 30 0 0 1 60 0 Z M31 80 a17 17 0 0 1 34 0 Z"></path><path fill="#632da8" d="M37 80 a11 11 0 0 1 22 0 Z"></path><circle fill="#632da8" cx="48" cy="28" r="13"></circle></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">Learn from industry experts</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">Practising Chartered Accountants who know what employers want.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" d="M18 18 H48 A30 30 0 0 1 18 48 Z"/><path fill="#632da8" d="M78 18 V48 A30 30 0 0 1 48 18 Z"/><path fill="#8f48d5" d="M78 78 H48 A30 30 0 0 1 78 48 Z"/><path fill="#632da8" d="M18 78 V48 A30 30 0 0 1 48 78 Z"/></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#8f48d5" d="M18 18 H48 A30 30 0 0 1 18 48 Z"></path><path fill="#632da8" d="M78 18 V48 A30 30 0 0 1 48 18 Z"></path><path fill="#8f48d5" d="M78 78 H48 A30 30 0 0 1 78 48 Z"></path><path fill="#632da8" d="M18 78 V48 A30 30 0 0 1 48 78 Z"></path></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">Apply your knowledge</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">To real financial challenges through case studies and industry simulations.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><g fill="#8f48d5"><circle cx="79.0" cy="48.0" r="6"/><circle cx="69.9" cy="69.9" r="6"/><circle cx="48.0" cy="79.0" r="6"/><circle cx="26.1" cy="69.9" r="6"/><circle cx="17.0" cy="48.0" r="6"/><circle cx="26.1" cy="26.1" r="6"/><circle cx="48.0" cy="17.0" r="6"/><circle cx="69.9" cy="26.1" r="6"/></g><circle fill="#632da8" cx="48" cy="48" r="15"/></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><g fill="#8f48d5"><circle cx="79.0" cy="48.0" r="6"></circle><circle cx="69.9" cy="69.9" r="6"></circle><circle cx="48.0" cy="79.0" r="6"></circle><circle cx="26.1" cy="69.9" r="6"></circle><circle cx="17.0" cy="48.0" r="6"></circle><circle cx="26.1" cy="26.1" r="6"></circle><circle cx="48.0" cy="17.0" r="6"></circle><circle cx="69.9" cy="26.1" r="6"></circle></g><circle fill="#632da8" cx="48" cy="48" r="15"></circle></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">97% student satisfaction</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">With the teaching and learning resources on this course.</p>
         <p style="margin: 0; font-size: 13px; color: #5c358e; font-weight: 500">National Student Survey 2026</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><g fill="#8f48d5"><circle cx="65" cy="31" r="14"/><circle cx="31" cy="65" r="14"/></g><g fill="#632da8"><circle cx="31" cy="31" r="14"/><circle cx="65" cy="65" r="14"/></g></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><g fill="#8f48d5"><circle cx="65" cy="31" r="14"></circle><circle cx="31" cy="65" r="14"></circle></g><g fill="#632da8"><circle cx="31" cy="31" r="14"></circle><circle cx="65" cy="65" r="14"></circle></g></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">Network with employers</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">Opportunities to connect at our finance-focused careers events.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
-        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#632da8" d="M88 70 A16 16 0 1 0 72 86 H88 Z"/><path fill="#8f48d5" fill-rule="evenodd" d="M12 46 A30 30 0 1 1 42 76 H12 Z M31 46 a3.5 3.5 0 1 0 0.01 0 Z M42 46 a3.5 3.5 0 1 0 0.01 0 Z M53 46 a3.5 3.5 0 1 0 0.01 0 Z"/></svg>
+        <svg width="80" height="80" viewBox="0 0 96 96" fill="none" aria-hidden="true" style="display: block"><path fill="#632da8" d="M88 70 A16 16 0 1 0 72 86 H88 Z"></path><path fill="#8f48d5" fill-rule="evenodd" d="M12 46 A30 30 0 1 1 42 76 H12 Z M31 46 a3.5 3.5 0 1 0 0.01 0 Z M42 46 a3.5 3.5 0 1 0 0.01 0 Z M53 46 a3.5 3.5 0 1 0 0.01 0 Z"></path></svg>
         <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.25">Skills beyond the numbers</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5c358e; font-weight: 500">Develop the human side of accounting with communication, creativity and critical thinking.</p>
       </div>
@@ -719,10 +720,6 @@ body{background:#e4dcee;overflow:hidden}
       <select value="{{ placeValue }}" onChange="{{ onPlace }}" style="appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #291647; font: 600 15px Figtree, sans-serif; padding: 0; margin: 0; cursor: pointer; min-height: 44px"><option value="none">Standard, 3 years</option><option value="yes">With placement, 4 years</option></select>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#291647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
     </label>
-    <label style="position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 34px 0 14px; background: rgba(255, 255, 255, 0.6); border-radius: 5px; cursor: pointer"><span style="font-size: 13px; font-weight: 500; color: #5c358e; white-space: nowrap">Start</span>
-      <select value="sep27" onChange="{{ noop }}" style="appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #291647; font: 600 15px Figtree, sans-serif; padding: 0; margin: 0; cursor: pointer; min-height: 44px"><option value="sep27">September 2027</option></select>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#291647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
-    </label>
     <a href="#apply" style="margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 5px; background: #291647; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">{{ applyLabel }} <span aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -778,7 +775,7 @@ body{background:#e4dcee;overflow:hidden}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0 };
+    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0, heroH: 0 };
     this.sections = [
       ['overview', 'Course overview'], ['apply', 'How to apply'], ['modules', 'Course details'],
       ['entry', 'Entry requirements'], ['careers', 'Careers'], ['fees', 'Fees'], ['apply-now', 'Apply']
@@ -825,7 +822,14 @@ class Component extends DCLogic {
       if (v.y >= maxY - 2) p = width;
       p = Math.round(p);
     }
-    if (cur !== this.state.current || p !== this.state.progress) this.setState({ current: cur, progress: p });
+    // The hero image grows to fill the screen above the options strip once the header has scrolled away
+    const media = document.querySelector('.hero-media');
+    let hh = 0;
+    if (media) {
+      const mt = (media.getBoundingClientRect().top - v.top) / v.scale;
+      hh = Math.round(Math.min(960, v.h - 84 - Math.max(20, mt)));
+    }
+    if (cur !== this.state.current || p !== this.state.progress || hh !== this.state.heroH) this.setState({ current: cur, progress: p, heroH: hh });
   }
   renderVals() {
     const s = this.state;
@@ -837,13 +841,12 @@ class Component extends DCLogic {
     const optionGroups = [
       { label: 'Fee status', options: [['home', 'UK, Channel Islands, Isle of Man or Ireland'], ['intl', 'International']].map(([k, l]) => ({ label: l, pressed: s.fee === k ? 'true' : 'false', style: chip(s.fee === k), pick: set({ fee: k }) })) },
       { label: 'Course option', options: [['none', 'Standard, 3 years'], ['yes', 'With a placement year, 4 years']].map(([k, l]) => ({ label: l, pressed: s.place === k ? 'true' : 'false', style: chip(s.place === k), pick: set({ place: k, year: k === 'none' && s.year === 'place' ? 'y1' : s.year }) })) },
-      { label: 'Start date', options: [{ label: 'September 2027', pressed: 'true', style: chip(true), pick: () => {} }] }
     ];
 
     const feeYear = intl ? '£16,700 a year' : 'From £10,050 a year';
     const facts = [
       { label: 'Duration', value: place ? '4 years sandwich, with an industry placement' : '3 years full-time', hasTag: false },
-      { label: 'Start', value: 'September 2027', hasTag: false },
+      { label: 'Start', value: 'September 2027', hasTag: false, hasLink: true, linkText: 'Looking for a different start date?' },
       { label: 'Typical offer', value: intl ? '104 to 120 points, plus IELTS 6.0' : '104 to 120 UCAS points', hasTag: false },
       { label: 'Location', value: 'Winchester campus', hasTag: false },
       { label: 'UCAS code', value: 'NN34', hasTag: false },
@@ -902,7 +905,7 @@ class Component extends DCLogic {
       : [{ k: 'Full-time, Year 1', v: '£10,050', hasTag: false }, { k: 'Part-time', v: '£83.75 per credit (£1,256 for a 15-credit module), up to £7,530 a year', hasTag: false }];
     if (place) feeRows.push({ k: 'Placement year', v: 'Reduced fee for your year in industry', hasTag: false });
 
-    const cardStyle = (on) => 'padding: 28px; border-radius: 15px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; box-sizing: border-box; ' + (on ? 'background: #f5f5f5; border: 2px solid #291647;' : 'background: transparent; border: 1px solid #c68efd;');
+    const cardStyle = (on) => 'padding: 28px; border-radius: 15px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; box-sizing: border-box; ' + (on ? 'background: #f3e9ff; border: 1px solid transparent;' : 'background: transparent; border: 1px solid #f3e9ff;');
 
     const jumpLinks = this.sections.map(([id, l]) => ({
       href: '#' + id, label: l, current: id === s.current ? 'location' : 'false',
@@ -933,6 +936,7 @@ class Component extends DCLogic {
       ukCardTag: intl ? 'UK' : 'Your route', intlCardTag: intl ? 'Your route' : 'International',
       discoverCode: place ? 'NN34 with a placement year' : 'NN34',
       jumpLinks,
+      heroMediaStyle: 'border-radius: 15px; overflow: hidden; background: #8f48d5;' + (s.heroH > 0 ? ' height: ' + s.heroH + 'px;' : ''),
       progressStyle: 'height: 5px; width: ' + s.progress + 'px; background: #ffffff; transition: width 0.15s linear;'
     };
   }
