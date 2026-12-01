@@ -55,21 +55,22 @@ a{color:#291647}a:hover{color:#8f48d5}
 /* Hover states, matched to the Round 3 prototype */
 a,button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
 /* Dark buttons and cards lift to mid purple */
-a[style*="background: #291647"]:hover,button[style*="background: #291647"]:hover{background-color:#5c358e !important}
+a[style*="background: #291647"]:hover,button[style*="background: #291647"]:hover,a[style*="background: rgb(41, 22, 71)"]:hover,button[style*="background: rgb(41, 22, 71)"]:hover{background-color:#5c358e !important}
 /* Outline buttons fill dark */
-a[style*="border: 2px solid #291647"]:hover{background-color:#291647 !important;color:#ffffff !important}
+a[style*="border: 2px solid #291647"]:hover,a[style*="border: 2px solid rgb(41, 22, 71)"]:hover{background-color:#291647 !important;color:#ffffff !important}
 /* Lilac buttons on the dark nav turn white */
-nav[aria-label="Main"] button[style*="background: #ffffff"]:hover{background-color:#c68efd !important;color:#291647 !important}
-a[style*="background: #c68efd"]:hover{background-color:#291647 !important;color:#ffffff !important}
-a[style*="background: #fdd835"]:hover{background-color:#f2c500 !important}
+nav[aria-label="Main"] button[style*="background: #ffffff"]:hover,nav[aria-label="Main"] button[style*="background: rgb(255, 255, 255)"]:hover{background-color:#c68efd !important;color:#291647 !important}
+a[style*="background: #c68efd"]:hover,a[style*="background: rgb(198, 142, 253)"]:hover{background-color:#291647 !important;color:#ffffff !important}
+a[style*="background: #fdd835"]:hover,a[style*="background: rgb(253, 216, 53)"]:hover{background-color:#f2c500 !important}
 /* Cards: grey to lilac, white on lilac to pale lilac */
-a[style*="background: #f5f5f5"]:not(.teaser):hover{background-color:#c68efd !important}
-a[style*="background: #ffffff"]:not(.teaser):hover{background-color:#dbbaff !important}
+a[style*="background: #f5f5f5"]:not(.teaser):hover,a[style*="background: rgb(245, 245, 245)"]:not(.teaser):hover{background-color:#c68efd !important}
+a[style*="background: #ffffff"]:not(.teaser):hover,a[style*="background: rgb(255, 255, 255)"]:not(.teaser):hover{background-color:#dbbaff !important}
 /* Text links */
-a[style*="color: #291647"]:not([style*="background"]):not([style*="border"]):not(.teaser):hover{color:#5c358e !important}
-a[style*="color: #ffffff"]:not([style*="background"]):hover,nav[aria-label="On this page"] a:hover{color:#c68efd !important}
-a[style*="color: #dbbaff"]:hover{color:#ffffff !important}
-a[aria-label="Facebook"]:hover,a[aria-label="X"]:hover,a[aria-label="Instagram"]:hover{opacity:.7}
+a[style*="color: #291647"]:not([style*="background"]):not([style*="border"]):not(.teaser):hover,a[style*="color: rgb(41, 22, 71)"]:not([style*="background"]):not([style*="border"]):not(.teaser):hover{color:#5c358e !important}
+a[style*="color: #ffffff"]:not([style*="background"]):hover,nav[aria-label="On this page"] a:hover,a[style*="color: rgb(255, 255, 255)"]:not([style*="background"]):hover{color:#c68efd !important}
+a[style*="color: #dbbaff"]:hover,a[style*="color: rgb(219, 186, 255)"]:hover{color:#ffffff !important}
+a[aria-label="Facebook"],a[aria-label="X"],a[aria-label="Instagram"]{transition:filter .2s ease}
+a[aria-label="Facebook"]:hover,a[aria-label="X"]:hover,a[aria-label="Instagram"]:hover{filter:brightness(1.4)}
 /* Main nav links: underline draws in from the left */
 .nav-links a{position:relative}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .35s cubic-bezier(.65,0,.35,1)}
@@ -81,8 +82,7 @@ a[aria-label="Facebook"]:hover,a[aria-label="X"]:hover,a[aria-label="Instagram"]
 a:hover .arr .a1{transform:translateX(100%)}
 a:hover .arr .a2{transform:translateX(0)}
 .film-close:hover{background-color:#291647 !important;color:#ffffff !important}
-.hero-media:hover button[aria-label="Play the course film"]{background-color:#c68efd !important}
-.hero-media:hover button[aria-label="Play the course film"] path{fill:#291647}
+.hero-media:hover button[aria-label="Play the course film"]{background-color:#5c358e !important}
 @container page (max-width:560px){.film-wrap{padding:80px 16px !important}}
 .gal-controls button:hover{background-color:#291647 !important}
 .gal-controls button:hover path{fill:#ffffff}
