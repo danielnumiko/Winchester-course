@@ -50,6 +50,23 @@ a{color:#291647}a:hover{color:#8f48d5}
 .teaser:hover .t-clip .a2,.teaser:focus-visible .t-clip .a2{transform:translateX(0)}
 @media (prefers-reduced-motion: reduce){.teaser,.t-img,.t-arrow,.t-clip svg{transition:none !important}.teaser:hover .t-img{transform:none}}
 
+/* Hover states for links and buttons */
+a,button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+a[style*="background: #291647"]:hover,button[style*="background: #291647"]:hover{background-color:#5c358e !important}
+a[style*="border: 2px solid #291647"]:hover{background-color:#291647 !important;color:#ffffff !important}
+a[style*="background: #c68efd"]:hover,button[style*="background: #c68efd"]:hover{background-color:#dbbaff !important}
+a[style*="background: #fdd835"]:hover{background-color:#f2c500 !important}
+a[style*="background: #ffffff"]:not(.teaser):hover{background-color:#f3e9ff !important}
+a[style*="background: #f5f5f5"]:not(.teaser):hover{background-color:#ead8ff !important}
+a[style*="color: #ffffff"]:not([style*="background"]):hover,nav[aria-label="On this page"] a:hover{color:#c68efd !important}
+a[style*="color: #dbbaff"]:hover{color:#ffffff !important;text-decoration:underline !important;text-underline-offset:3px}
+a[style*="color: #291647"]:not([style*="background"]):not([style*="border"]):not(.teaser):hover{color:#5c358e !important;text-decoration:underline !important;text-underline-offset:3px}
+a[aria-label="Facebook"]:hover,a[aria-label="X"]:hover,a[aria-label="Instagram"]:hover{opacity:.7}
+.intake-link:hover{color:#291647 !important;text-decoration:none !important}
+.intake-link:hover .il-text{text-decoration:underline;text-underline-offset:3px}
+button[aria-controls^="rm-"]:hover span,button[aria-controls^="rm-"]:hover span,.link-btn:hover .lb-text{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion: reduce){a,button{transition:none !important}}
+
 .info-acc summary::-webkit-details-marker{display:none}
 .info-acc .acc-chev{flex:none;transition:transform .2s ease}
 .info-acc[open] .acc-chev{transform:rotate(180deg)}
@@ -109,9 +126,9 @@ body{background:#e4dcee;overflow:hidden}
             <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase">{{ f.label }}</dt>
             <dd style="margin: 8px 0 0; font-size: 24px; font-weight: 500; line-height: 1.4; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="white-space: pre-line">{{ f.value }}</span><sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #d4ef70; color: #291647; font-size: 12px; font-weight: 600">To confirm</span></sc-if></dd>
             <sc-if value="{{ f.hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px">
-              <button type="button" aria-expanded="{{ intakeExpanded }}" aria-controls="intake-list" onClick="{{ toggleIntakes }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #291647; font: 500 16px Figtree, sans-serif; cursor: pointer"><span style="text-decoration: underline; text-underline-offset: 3px">{{ f.linkText }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#291647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ intakeChevron }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+              <button type="button" class="link-btn" aria-expanded="{{ intakeExpanded }}" aria-controls="intake-list" onClick="{{ toggleIntakes }}" style="display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #291647; font: 500 18px Figtree, sans-serif; text-align: left; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#291647" stroke-width="1.8" aria-hidden="true" style="{{ intakeChevron }}"><circle cx="12" cy="12" r="10"></circle><path d="M8 10.5l4 4 4-4"></path></svg><span class="lb-text">{{ f.linkText }}</span></button>
               <sc-if value="{{ intakeOpen }}" hint-placeholder-val="{{ false }}"><ul id="intake-list" style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #8f48d5">
-                <sc-for list="{{ intakes }}" as="it" hint-placeholder-count="4"><li style="border-bottom: 1px solid #8f48d5"><a href="#" aria-current="{{ it.current }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; color: #291647; text-decoration: none; font-size: 18px; font-weight: 500"><span>{{ it.label }}</span><sc-if value="{{ it.isCurrent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #ffffff; font-size: 12px; font-weight: 600">This page</span></sc-if><sc-if value="{{ it.notCurrent }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">→</span></sc-if></a></li></sc-for>
+                <sc-for list="{{ intakes }}" as="it" hint-placeholder-count="4"><li style="border-bottom: 1px solid #8f48d5"><a href="#" class="intake-link" aria-current="{{ it.current }}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; color: #291647; text-decoration: none; font-size: 18px; font-weight: 500"><span class="il-text">{{ it.label }}</span><sc-if value="{{ it.notCurrent }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">→</span></sc-if><sc-if value="{{ it.isCurrent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #ffffff; font-size: 12px; font-weight: 600">This page</span></sc-if></a></li></sc-for>
               </ul></sc-if>
             </div></sc-if>
           </div>
