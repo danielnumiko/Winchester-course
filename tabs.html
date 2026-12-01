@@ -30,10 +30,12 @@ a{color:#291647}a:hover{color:#8f48d5}
 .jump-strip::-webkit-scrollbar{display:none}
 .ev-row{grid-template-columns:1fr !important;padding:24px !important}
 .du-grid{grid-template-columns:1fr 1fr !important}
+.gal-track{grid-auto-columns:78% !important}
 }
 @container page (max-width:560px){
 .cols-2,.cols-3,.cols-4,.cols-6{grid-template-columns:1fr !important}
 .pad{padding-left:16px !important;padding-right:16px !important}
+.gal-track{margin-right:-16px !important;padding-right:16px !important}
 .mod-row{flex-wrap:wrap}
 }
 
@@ -82,6 +84,8 @@ a:hover .arr .a2{transform:translateX(0)}
 .hero-media:hover button[aria-label="Play the course film"]{background-color:#c68efd !important}
 .hero-media:hover button[aria-label="Play the course film"] path{fill:#291647}
 @container page (max-width:560px){.film-wrap{padding:80px 16px !important}}
+.gal-controls button:hover{background-color:#291647 !important}
+.gal-controls button:hover path{fill:#ffffff}
 [hidden]{display:none !important}
 .course-tab:hover{color:#c68efd !important}
 .course-tab:focus-visible{outline:2px solid #ffffff;outline-offset:-6px}
@@ -395,6 +399,42 @@ body{background:#e4dcee;overflow:hidden}
   </div>
 </section>
 
+<!-- FACILITIES (Gallery slice, carousel variant from Figma) -->
+<section id="facilities" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="facilities-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
+  <div style="max-width: 1200px; margin: 0 auto">
+    <div class="gal-head" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 793px">
+        <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#8f48d5"></path></svg>Facilities</p>
+        <h2 id="facilities-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.1">Winchester Business School facilities</h2>
+        <p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; color: #5c358e">Explore the spaces and rooms where you could be studying.</p>
+      </div>
+      <a href="#" style="flex: none; min-height: 60px; padding: 0 22px; border-radius: 5px; background: #291647; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">Virtual campus tour <span class="arr" aria-hidden="true"><svg class="a1" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg class="a2" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg></span></a>
+    </div>
+    <ul class="gal-track" onScroll="{{ galScroll }}" style="list-style: none; margin: 56px -40px 0 0; padding: 0 40px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: 386px; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="3">
+        <li style="scroll-snap-align: start; min-width: 0">
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 0">
+            <div style="aspect-ratio: 386 / 426; border-radius: 15px; overflow: hidden; background: #f3e9ff"><img src="{{ g.src }}" alt="{{ g.alt }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ g.pos }}; display: block"></div>
+            <figcaption style="margin-top: 24px">
+              <h3 style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.4">{{ g.title }}</h3>
+              <p style="margin: 12px 0 0; font-size: 16px; font-weight: 500; line-height: 1.6; color: #5c358e">{{ g.text }}</p>
+            </figcaption>
+          </figure>
+        </li>
+      </sc-for>
+    </ul>
+    <div class="gal-controls" style="display: flex; margin-top: 40px; align-items: center; justify-content: space-between; gap: 20px">
+      <div aria-hidden="true" style="display: flex; gap: 10px">
+        <sc-for list="{{ galDots }}" as="d" hint-placeholder-count="3"><span style="{{ d.style }}"></span></sc-for>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" aria-label="Previous facility" onClick="{{ galPrev }}" style="width: 60px; height: 60px; border: 0; border-radius: 5px; background: #c68efd; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(180deg)"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="#6d33b8" fill-rule="evenodd"></path></svg></button>
+        <button type="button" aria-label="Next facility" onClick="{{ galNext }}" style="width: 60px; height: 60px; border: 0; border-radius: 5px; background: #c68efd; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="#6d33b8" fill-rule="evenodd"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ENTRY REQUIREMENTS -->
 <section id="entry" hidden="{{ hide.entry }}" role="tabpanel" aria-labelledby="tab-entry" class="sec pad" aria-labelledby="entry-h" style="padding: 80px 40px; border-bottom: 1px solid #ead8ff">
   <div style="max-width: 1200px; margin: 0 auto">
@@ -448,7 +488,7 @@ body{background:#e4dcee;overflow:hidden}
 
 <!-- PATHWAYS (CTA slice, variant B, image left, Chapel motif) -->
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<section id="pathways" class="sec pad" aria-labelledby="pathways-h" style="padding: 120px 40px; background: #c68efd; overflow: hidden; border-bottom: 1px solid #b57bef">
+<section id="pathways" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="pathways-h" style="padding: 120px 40px; background: #c68efd; overflow: hidden; border-bottom: 1px solid #b57bef">
   <div class="two-col" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 20px; align-items: center">
     <div style="position: relative; width: 100%; aspect-ratio: 590 / 440">
       <svg aria-hidden="true" viewBox="0 0 866 680" style="position: absolute; left: -6.78%; top: -27.27%; width: 146.78%; height: 154.55%; display: block; pointer-events: none"><path d="M518.39 79.4262C477.159 89.9404 448.945 110.441 434.321 122.815C415.336 106.401 383.77 76.3499 337.535 77.4519C276.607 78.9211 247.819 120.152 242.102 125.96C228.879 110.992 215.816 98.8019 201.101 90.8358C176.101 77.3142 153.786 74.6511 123.736 73.5262C100.411 72.6539 69.8097 74.8347 69.8097 74.8347C69.8097 74.8347 67.6287 105.436 68.5011 128.761C69.603 158.835 72.2433 181.126 85.8109 206.126C93.777 220.841 105.967 233.904 120.935 247.127C115.127 252.844 73.8961 281.632 72.4269 342.559C71.325 388.795 101.376 420.361 117.79 439.346C105.416 453.97 84.9155 482.184 74.4012 523.415C65.6775 557.667 67.3763 587.052 69.8327 605.119C87.8999 607.575 117.285 609.274 151.56 600.573C192.79 590.059 221.005 569.559 235.628 557.185C254.614 573.599 286.18 603.65 332.415 602.548C393.343 601.079 422.131 559.848 427.847 554.04C441.071 569.008 454.133 581.198 468.849 589.164C493.849 602.686 516.163 605.349 546.214 606.474C569.538 607.346 600.14 605.165 600.14 605.165C600.14 605.165 602.321 574.563 601.448 551.239C600.346 521.165 597.707 498.874 584.139 473.874C576.173 459.158 563.983 446.096 549.015 432.872C554.823 427.156 596.054 398.368 597.523 337.44C598.625 291.205 568.574 259.639 552.16 240.653C564.534 226.03 585.034 197.815 595.548 156.585C604.272 122.333 602.573 92.9478 600.094 74.8577C582.027 72.4013 552.665 70.6795 518.39 79.4262Z" fill="#D4EF70"></path></svg>
@@ -464,38 +504,8 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 </sc-if>
 
-<!-- SCHOLARSHIPS (CTA slice, variant B, image right, Lecture theatre motif) -->
-<section id="scholarships" class="sec pad" aria-labelledby="scholarships-h" style="padding: 120px 40px; background: #c68efd; overflow: hidden; border-bottom: 1px solid #b57bef">
-  <div class="two-col" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 20px; align-items: center">
-    <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-      <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#f3e9ff"></path></svg>Admissions</p>
-      <h2 id="scholarships-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.15">Scholarships <em style="font-style: italic">and bursaries</em></h2>
-      <p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6">We have a variety of scholarships and bursaries available to support you financially with the cost of your course. See if you're eligible today.</p>
-      <a href="#" style="align-self: flex-start; min-height: 60px; padding: 0 20px; border-radius: 5px; background: #291647; color: #f3e9ff; text-decoration: none; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">See our scholarships and bursaries <span class="arr" aria-hidden="true"><svg class="a1" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg class="a2" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg></span></a>
-    </div>
-    <div style="position: relative; width: 100%; aspect-ratio: 590 / 440">
-      <svg aria-hidden="true" viewBox="0 0 520 520" style="position: absolute; left: 5.93%; top: -9.09%; width: 88.14%; height: 118.18%; display: block; pointer-events: none"><path d="M519.997 228.868V320.014L277.896 0.00585938L334.92 408.536L520 363.703V384.594L492.086 412.191H335.431L343.943 473.178L343.939 473.171L306.032 519.992H137.067L137.068 520H111.315L0 276.613V0.000976562H69.6943L69.6934 0H470.046L519.997 228.868ZM137.055 519.888L343.938 473.17L79.4014 16.75L137.055 519.888Z" fill="#D4EF70"></path></svg>
-      <img src="images/scholarships.jpg" alt="Students sitting together outside a historic building in Winchester" style="position: absolute; left: 12.71%; top: 0; width: 74.58%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 12px 28px rgba(41, 22, 71, 0.25); display: block">
-    </div>
-  </div>
-</section>
 
 
-<!-- FACILITIES (CTA slice) -->
-<section id="facilities" class="sec two-col" aria-labelledby="facilities-h" style="display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: stretch; background: #c68efd; border-bottom: 1px solid #b57bef">
-  <div class="pad" style="padding: 100px 60px 100px 40px; display: flex; flex-direction: column; gap: 20px; justify-content: center; min-width: 0">
-      <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#f3e9ff"></path></svg>Facilities</p>
-      <h2 id="facilities-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.1">Winchester Business School facilities</h2>
-      <p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6">Explore the spaces and rooms where you could be studying.</p>
-      <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 18px; font-weight: 500; line-height: 1.5">
-        <li>The Stripe Auditorium</li>
-        <li>West Downs Classroom</li>
-        <li>West Downs Library</li>
-      </ul>
-      <a href="#" style="align-self: flex-start; min-height: 60px; padding: 0 22px; border-radius: 5px; background: #291647; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">Virtual campus tour <span class="arr" aria-hidden="true"><svg class="a1" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg class="a2" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg></span></a>
-    </div>
-  <div class="cta-media" style="position: relative; min-height: 640px; min-width: 0"><img src="images/facilities.jpg" alt="Students walking past teaching buildings on campus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; clip-path: url(#cta-wave); display: block"></div>
-</section>
 
 <!-- CAREERS (same component as course overview) -->
 <section id="careers" hidden="{{ hide.careers }}" role="tabpanel" aria-labelledby="tab-careers" class="sec pad" aria-labelledby="car-h" style="padding: 80px 40px; border-bottom: 1px solid #ead8ff">
@@ -568,8 +578,24 @@ body{background:#e4dcee;overflow:hidden}
   </div>
 </section>
 
+<!-- SCHOLARSHIPS (CTA slice, variant B, image right, Lecture theatre motif) -->
+<section id="scholarships" hidden="{{ hide.fees }}" class="sec pad" aria-labelledby="scholarships-h" style="padding: 120px 40px; background: #c68efd; overflow: hidden; border-bottom: 1px solid #b57bef">
+  <div class="two-col" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 20px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+      <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#f3e9ff"></path></svg>Admissions</p>
+      <h2 id="scholarships-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.15">Scholarships <em style="font-style: italic">and bursaries</em></h2>
+      <p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6">We have a variety of scholarships and bursaries available to support you financially with the cost of your course. See if you're eligible today.</p>
+      <a href="#" style="align-self: flex-start; min-height: 60px; padding: 0 20px; border-radius: 5px; background: #291647; color: #f3e9ff; text-decoration: none; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px">See our scholarships and bursaries <span class="arr" aria-hidden="true"><svg class="a1" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg><svg class="a2" width="16" height="16" viewBox="0 0 24 24"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="currentColor" fill-rule="evenodd"></path></svg></span></a>
+    </div>
+    <div style="position: relative; width: 100%; aspect-ratio: 590 / 440">
+      <svg aria-hidden="true" viewBox="0 0 520 520" style="position: absolute; left: 5.93%; top: -9.09%; width: 88.14%; height: 118.18%; display: block; pointer-events: none"><path d="M519.997 228.868V320.014L277.896 0.00585938L334.92 408.536L520 363.703V384.594L492.086 412.191H335.431L343.943 473.178L343.939 473.171L306.032 519.992H137.067L137.068 520H111.315L0 276.613V0.000976562H69.6943L69.6934 0H470.046L519.997 228.868ZM137.055 519.888L343.938 473.17L79.4014 16.75L137.055 519.888Z" fill="#D4EF70"></path></svg>
+      <img src="images/scholarships.jpg" alt="Students sitting together outside a historic building in Winchester" style="position: absolute; left: 12.71%; top: 0; width: 74.58%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 12px 28px rgba(41, 22, 71, 0.25); display: block">
+    </div>
+  </div>
+</section>
+
 <!-- STUDENT STORIES (CTA slice) -->
-<section id="students" class="sec two-col" aria-labelledby="students-h" style="display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); align-items: stretch; background: #c68efd; border-bottom: 1px solid #b57bef">
+<section id="students" hidden="{{ hide.overview }}" class="sec two-col" aria-labelledby="students-h" style="display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); align-items: stretch; background: #c68efd; border-bottom: 1px solid #b57bef">
   <div class="cta-media" style="position: relative; min-height: 640px; min-width: 0"><img src="images/student-story.jpg" alt="Students talking together in a café" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; clip-path: url(#cta-wave-l); display: block"></div>
   <div class="pad" style="padding: 100px 40px 100px 60px; display: flex; flex-direction: column; gap: 20px; justify-content: center; min-width: 0">
       <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#f3e9ff"></path></svg>Student stories</p>
@@ -581,7 +607,7 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 
 <!-- TEAM (People teasers, 2 up) -->
-<section id="team" class="sec pad" aria-labelledby="team-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
+<section id="team" hidden="{{ hide.modules }}" class="sec pad" aria-labelledby="team-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
   <div class="two-col" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 387px minmax(0, 1fr); gap: 40px 60px; align-items: center">
     <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
       <h2 id="team-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.2">Meet the course team</h2>
@@ -601,7 +627,7 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 
 <!-- DISCOVER UNI (official Discover Uni widget, recreated from a screen grab of the live page) -->
-<section id="discover-uni" class="sec pad" aria-labelledby="du-h" style="position: relative; overflow: hidden; padding: 56px 40px 32px; background: #0c1d46; color: #ffffff; border-bottom: 1px solid #ead8ff">
+<section id="discover-uni" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="du-h" style="position: relative; overflow: hidden; padding: 56px 40px 32px; background: #0c1d46; color: #ffffff; border-bottom: 1px solid #ead8ff">
   <svg aria-hidden="true" viewBox="0 0 1280 540" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><polygon points="760,0 1280,0 1280,540 560,540" fill="#0a2a7a"></polygon><path d="M1000 540 C1080 300 1180 120 1280 60 L1280 540 Z" fill="#0f3aa6"></path></svg>
   <div style="position: relative; max-width: 1200px; margin: 0 auto">
     <h2 id="du-h" style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.2">Official student data from <strong style="font-weight: 700">Discover Uni</strong></h2>
@@ -632,7 +658,7 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 
 <!-- COMPARE (Course compare slice, Layout B) -->
-<section id="compare" class="sec pad" aria-labelledby="cmp-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
+<section id="compare" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="cmp-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
   <div style="max-width: 1200px; margin: 0 auto">
     <h2 id="cmp-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.2">Compare related courses</h2>
     <div class="cols-3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 60px; align-items: stretch">
@@ -656,7 +682,7 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 
 <!-- OPEN DAYS (Events slice, 3-up layout G from the homepage) -->
-<section id="open-days" class="sec pad" aria-labelledby="od-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
+<section id="open-days" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="od-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
   <div style="max-width: 1200px; margin: 0 auto">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
       <h2 id="od-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.2">Come and visit us</h2>
@@ -680,7 +706,7 @@ body{background:#e4dcee;overflow:hidden}
 </section>
 
 <!-- NEWS (Related block) -->
-<section id="news" class="sec pad" aria-labelledby="news-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
+<section id="news" hidden="{{ hide.overview }}" class="sec pad" aria-labelledby="news-h" style="padding: 80px 40px; background: #ffffff; border-bottom: 1px solid #ead8ff">
   <div style="max-width: 1200px; margin: 0 auto">
     <h2 id="news-h" class="h2 h2-content" style="margin: 0; font-family: 'IvyPresto Display', 'Playfair Display', serif; font-weight: 400; font-size: 52px; line-height: 1.2">Related news</h2>
     <div class="cols-3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 60px; align-items: stretch">
@@ -832,12 +858,12 @@ body{background:#e4dcee;overflow:hidden}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0, tab: 'overview', heroH: 0, intakeOpen: false, filmOpen: false, filmTop: null };
+    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0, tab: 'overview', heroH: 0, intakeOpen: false, filmOpen: false, filmTop: null, galIdx: 0 };
     this.sections = [
       ['overview', 'Course overview'], ['apply', 'How to apply'], ['modules', 'Course details'],
       ['entry', 'Entry requirements'], ['careers', 'Careers'], ['fees', 'Fees']
     ];
-    this.tabOf = { overview: 'overview', why: 'overview', accreditations: 'overview', apply: 'apply', modules: 'modules', entry: 'entry', careers: 'careers', fees: 'fees' };
+    this.tabOf = { overview: 'overview', why: 'overview', accreditations: 'overview', facilities: 'overview', pathways: 'overview', students: 'overview', 'discover-uni': 'overview', compare: 'overview', 'open-days': 'overview', news: 'overview', apply: 'apply', modules: 'modules', team: 'modules', entry: 'entry', careers: 'careers', fees: 'fees', scholarships: 'fees' };
     this.onScroll = this.onScroll.bind(this);
   }
   componentDidMount() {
@@ -1036,6 +1062,15 @@ class Component extends DCLogic {
         e.preventDefault();
         this.setState({ tab: n }, () => { const b = document.getElementById('tab-' + n); if (b) b.focus(); });
       },
+      gallery: [
+        { src: 'images/stripe-auditorium.jpg', pos: '50% 50%', alt: 'The Stripe building, with a green roof, on the King Alfred campus', title: 'The Stripe Auditorium', text: 'Our largest auditorium seats over 300 people, with state-of-the-art audio-visual and hybrid technology.' },
+        { src: 'images/west-downs-centre.jpg', pos: '45% 50%', alt: 'Aerial view of the West Downs Centre and its drum-shaped auditorium', title: 'West Downs Classroom', text: 'Teaching spaces in the award-winning West Downs Centre, home of the University of Winchester Business School.' },
+        { src: 'images/west-downs-library.jpg', pos: '35% 50%', alt: 'Rows of computers and bookshelves inside West Downs library', title: 'West Downs Library', text: 'Study desks, computers and bookshelves in the library inside the West Downs Centre.' }
+      ],
+      galDots: [0, 1, 2].map((i) => ({ style: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (i === s.galIdx ? '#291647' : '#ead8ff') + ';' })),
+      galScroll: (e) => { const t = e.currentTarget, w = t.firstElementChild ? t.firstElementChild.offsetWidth + 20 : 1; const i = Math.round(t.scrollLeft / w); if (i !== s.galIdx) this.setState({ galIdx: i }); },
+      galPrev: () => { const t = document.querySelector('.gal-track'); if (t && t.firstElementChild) t.scrollBy({ left: -(t.firstElementChild.offsetWidth + 20), behavior: 'smooth' }); },
+      galNext: () => { const t = document.querySelector('.gal-track'); if (t && t.firstElementChild) t.scrollBy({ left: t.firstElementChild.offsetWidth + 20, behavior: 'smooth' }); },
       filmOpen: s.filmOpen,
       openFilm: () => { const fr = typeof document !== 'undefined' && document.getElementById('frame'); this.setState({ filmOpen: true, filmTop: fr ? fr.scrollTop : null }); },
       filmStyle: 'z-index: 200; ' + (s.filmTop == null ? 'position: fixed; inset: 0;' : 'position: absolute; left: 0; right: 0; top: ' + s.filmTop + 'px; height: 832px;'),
