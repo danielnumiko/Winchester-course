@@ -108,7 +108,12 @@ body{background:#e4dcee;overflow:hidden}
           <div>
             <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase">{{ f.label }}</dt>
             <dd style="margin: 8px 0 0; font-size: 24px; font-weight: 500; line-height: 1.4; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="white-space: pre-line">{{ f.value }}</span><sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #d4ef70; color: #291647; font-size: 12px; font-weight: 600">To confirm</span></sc-if></dd>
-            <sc-if value="{{ f.hasLink }}" hint-placeholder-val="{{ false }}"><a href="#" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: #291647; font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">{{ f.linkText }} <span aria-hidden="true">→</span></a></sc-if>
+            <sc-if value="{{ f.hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px">
+              <button type="button" aria-expanded="{{ intakeExpanded }}" aria-controls="intake-list" onClick="{{ toggleIntakes }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #291647; font: 500 16px Figtree, sans-serif; cursor: pointer"><span style="text-decoration: underline; text-underline-offset: 3px">{{ f.linkText }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#291647" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ intakeChevron }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+              <sc-if value="{{ intakeOpen }}" hint-placeholder-val="{{ false }}"><ul id="intake-list" style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #8f48d5">
+                <sc-for list="{{ intakes }}" as="it" hint-placeholder-count="4"><li style="border-bottom: 1px solid #8f48d5"><a href="#" aria-current="{{ it.current }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; color: #291647; text-decoration: none; font-size: 18px; font-weight: 500"><span>{{ it.label }}</span><sc-if value="{{ it.isCurrent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 12px; background: #ffffff; font-size: 12px; font-weight: 600">This page</span></sc-if><sc-if value="{{ it.notCurrent }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">→</span></sc-if></a></li></sc-for>
+              </ul></sc-if>
+            </div></sc-if>
           </div>
         </sc-for>
       </dl>
@@ -775,7 +780,7 @@ body{background:#e4dcee;overflow:hidden}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0, heroH: 0 };
+    this.state = { rmOpen: {}, fee: 'home', place: 'none', year: 'y1', openMod: null, openEntry: null, optsOpen: false, current: 'overview', progress: 0, heroH: 0, intakeOpen: false };
     this.sections = [
       ['overview', 'Course overview'], ['apply', 'How to apply'], ['modules', 'Course details'],
       ['entry', 'Entry requirements'], ['careers', 'Careers'], ['fees', 'Fees'], ['apply-now', 'Apply']
@@ -846,7 +851,7 @@ class Component extends DCLogic {
     const feeYear = intl ? '£16,700 a year' : 'From £10,050 a year';
     const facts = [
       { label: 'Duration', value: place ? '4 years sandwich, with an industry placement' : '3 years full-time', hasTag: false },
-      { label: 'Start', value: 'September 2027', hasTag: false, hasLink: true, linkText: 'See January 2028' },
+      { label: 'Start', value: 'September 2027', hasTag: false, hasLink: true, linkText: 'See all intake dates' },
       { label: 'Typical offer', value: intl ? '104 to 120 points, plus IELTS 6.0' : '104 to 120 UCAS points', hasTag: false },
       { label: 'Location', value: 'Winchester campus', hasTag: false },
       { label: 'UCAS code', value: 'NN34', hasTag: false },
@@ -936,6 +941,10 @@ class Component extends DCLogic {
       ukCardTag: intl ? 'UK' : 'Your route', intlCardTag: intl ? 'Your route' : 'International',
       discoverCode: place ? 'NN34 with a placement year' : 'NN34',
       jumpLinks,
+      intakeOpen: s.intakeOpen, intakeExpanded: s.intakeOpen ? 'true' : 'false',
+      toggleIntakes: () => this.setState({ intakeOpen: !s.intakeOpen }),
+      intakeChevron: 'flex: none; transition: transform 0.2s; transform: rotate(' + (s.intakeOpen ? 180 : 0) + 'deg);',
+      intakes: ['September 2026', 'January 2027', 'September 2027', 'January 2028'].map((l) => ({ label: l, isCurrent: l === 'September 2027', notCurrent: l !== 'September 2027', current: l === 'September 2027' ? 'page' : 'false' })),
       heroMediaStyle: 'border-radius: 15px; overflow: hidden; background: #8f48d5;' + (s.heroH > 0 ? ' height: ' + s.heroH + 'px;' : ''),
       progressStyle: 'height: 5px; width: ' + s.progress + 'px; background: #ffffff; transition: width 0.15s linear;'
     };
