@@ -536,7 +536,7 @@ body{background:#e4dcee;overflow:hidden}
         </li>
       </sc-for>
     </ul>
-    <div class="gal-controls" style="display: flex; margin-top: var(--space-lg); align-items: center; justify-content: space-between; gap: var(--space-sm)">
+    <div class="gal-controls" style="{{ galCtrlStyle }}">
       <div aria-hidden="true" style="display: flex; gap: var(--space-2xs)">
         <sc-for list="{{ galDots }}" as="d" hint-placeholder-count="3"><span style="{{ d.style }}"></span></sc-for>
       </div>
@@ -1293,6 +1293,7 @@ class Component extends DCLogic {
         { src: 'images/west-downs-library.jpg', pos: '35% 50%', alt: 'Rows of computers and bookshelves inside West Downs library', title: 'West Downs Library', text: 'Study desks, computers and bookshelves in the library inside the West Downs Centre.' }
       ],
       galDots: (() => { const p = pgOf(document.querySelector('.gal-track'), 3); const cur = Math.min(s.galIdx, p.views - 1); return Array.from({ length: p.views }, (_, i) => ({ style: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (i === cur ? 'var(--purple-950)' : 'var(--purple-200)') + ';' })); })(),
+      galCtrlStyle: 'display: ' + (pgOf(document.querySelector('.gal-track'), 3).views > 1 ? 'flex' : 'none') + '; margin-top: var(--space-lg); align-items: center; justify-content: space-between; gap: var(--space-sm)',
       galScroll: (e) => { const i = pgAt(e.currentTarget); if (i !== this.state.galIdx) this.setState({ galIdx: i }); },
       galPrev: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); t.scrollBy({ left: -q.vis * q.w, behavior: 'smooth' }); } },
       galNext: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); t.scrollBy({ left: q.vis * q.w, behavior: 'smooth' }); } },
