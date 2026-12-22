@@ -150,7 +150,7 @@ button[aria-controls^="rm-"]:hover{color:var(--type-body) !important}
 .pt:hover .t-clip .a2,.pt:focus-visible .t-clip .a2{transform:translateX(0)}
 .pt:hover .pt-nm{text-decoration:underline;text-underline-offset:3px}
 @container page (max-width:1279px){.pt-nm{font-size:var(--size-base) !important}}
-@container page (max-width:767px){.pt-list{grid-template-columns:minmax(0,1fr) !important}.pt-nm{font-size:var(--size-base) !important}}
+@container page (max-width:767px){.pt-list{grid-auto-flow:column !important;grid-template-columns:none !important;grid-auto-columns:237px !important;gap:var(--space-sm) !important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pt-list>*{scroll-snap-align:start;min-width:0}.pt-nm{font-size:var(--size-base) !important}}
 /* Hero: first slide is the course film (Figma Play button 64, radius 5, Purple 900) */
 .hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:0;border-radius:var(--radius-button);background:var(--purple-950);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .hero-play:hover{background:var(--white-50)}.hero-play:hover path{fill:var(--purple-950)}
@@ -245,7 +245,7 @@ color:var(--surface-foreground-strong);
 .ts-h6{font:var(--weight-heading) var(--size-base)/var(--lh-tight) var(--font-body);color:var(--surface-foreground-strong);margin:0}
 .ts-body-lg{font:var(--weight-body) var(--size-lg)/var(--lh-body) var(--font-body);margin:0}
 .ts-body{font:var(--weight-body) var(--size-base)/var(--lh-body) var(--font-body);margin:0}
-.ts-body-sm{font:var(--weight-body) var(--size-sm)/var(--lh-body) var(--font-body);margin:0}
+.ts-body-sm{font:var(--weight-body) var(--size-sm)/var(--lh-body) var(--font-body);margin:0}/* Typography / Meta: star + detail line */.ts-meta{font:var(--weight-body) var(--size-sm)/var(--lh-tight) var(--font-body);color:var(--surface-foreground-strong);margin:0;display:flex;align-items:flex-start;gap:var(--space-2xs,10px)}.ts-meta::before{content:"";flex:none;width:11px;height:11px;margin-top:calc((1lh - 11px) / 2);background-color:var(--icon-light);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M39.488 19.488C32.2181 19.488 20.512 7.78446 20.512 0.511967C20.512 0.227825 20.2816 0 20 0C19.7184 0 19.488 0.230385 19.488 0.511967C19.488 7.7819 7.78446 19.488 0.511967 19.488C0.230385 19.488 0 19.7184 0 20C0 20.2816 0.230385 20.512 0.511967 20.512C7.7819 20.512 19.488 32.2155 19.488 39.488C19.488 39.7722 19.7184 40 20 40C20.2816 40 20.512 39.7696 20.512 39.488C20.512 32.2181 32.2155 20.512 39.488 20.512C39.7696 20.512 40 20.2816 40 20C40 19.7184 39.7696 19.488 39.488 19.488Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M39.488 19.488C32.2181 19.488 20.512 7.78446 20.512 0.511967C20.512 0.227825 20.2816 0 20 0C19.7184 0 19.488 0.230385 19.488 0.511967C19.488 7.7819 7.78446 19.488 0.511967 19.488C0.230385 19.488 0 19.7184 0 20C0 20.2816 0.230385 20.512 0.511967 20.512C7.7819 20.512 19.488 32.2155 19.488 39.488C19.488 39.7722 19.7184 40 20 40C20.2816 40 20.512 39.7696 20.512 39.488C20.512 32.2181 32.2155 20.512 39.488 20.512C39.7696 20.512 40 20.2816 40 20C40 19.7184 39.7696 19.488 39.488 19.488Z'/%3E%3C/svg%3E") center/contain no-repeat}[style*="text-align: center"] .ts-meta{justify-content:center}.teaser:hover .ts-meta::before,.teaser:focus-visible .ts-meta::before{background-color:var(--surface-foreground-strong)}
 .ts-cta{font:var(--weight-strong) var(--size-sm)/var(--lh-tight) var(--font-body)}
 .ts-eyebrow{font:var(--weight-strong) var(--size-xxs)/var(--lh-tight) var(--font-body);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--type-body)}
 
@@ -258,6 +258,11 @@ color:var(--surface-foreground-strong);
 /* Link underline: Figma Button/Text link/Foreground accent (Light Purple 500, Lilac Purple 950, Dark Purple 400) for hyperlinks, text links and heading links */ nav[aria-label="Breadcrumb"] a:hover,.s-link:hover,.res-row:hover .res-ttl,.pt:hover .pt-nm,.sp:hover .sp-handle,.pt:hover .tl-h,.pt:focus-visible .tl-h,.cta-links a:hover,.mod-more{text-decoration-color:var(--link-fg-accent) !important}
 
 /* Breadcrumb sits on a lilac hero: underline and arrows use the Lilac mode value (Purple 950) */ nav[aria-label="Breadcrumb"]{--link-fg-accent:var(--purple-950)}
+
+/* Landing page rich text layout: slice heading uses Display H3 (Figma Rich text slice, Variant=Landing page) */
+#car-h{font-size:var(--size-3xl) !important}
+/* Heading column padding right so the heading does not sit tight to the body (Figma: Heading column padding right Scale/lg) */
+@container page (min-width:1024px){#car-h{padding-right:var(--space-lg)}}
 </style>
 
 <style>
@@ -386,24 +391,24 @@ body{background:#e4dcee;overflow:hidden}
     <h2 id="numbers-h" class="h2 h2-content" style="margin: 0 0 var(--slice-heading-pad); font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-4xl); line-height: var(--lh-tight)">Accounting and Finance in numbers</h2>
     <ul class="cols-3" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm)">
       <li style="display: flex">
-        <a href="#discover-uni" class="scard" style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); min-height: 320px; box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
+        <a href="#discover-uni" class="scard" style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
           <p class="serif" style="margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-6xl); line-height: var(--lh-tight)">97%</p>
           <p style="margin: 0; font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-body)">of students are satisfied with the teaching and learning resources on this course</p>
-          <p style="margin: auto 0 0; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>National Student Survey, 2026</span><span aria-hidden="true" style="flex: none; width: var(--space-lg); height: var(--space-lg); border-radius: var(--radius-button); background: var(--purple-400); color: var(--surface-foreground-strong); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+          <p style="margin: auto 0 0; padding-top: calc(var(--space-md) - var(--space-xs)); min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>National Student Survey, 2026</span><span aria-hidden="true" style="flex: none; width: var(--space-lg); height: var(--space-lg); border-radius: var(--radius-button); background: var(--purple-400); color: var(--surface-foreground-strong); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
         </a>
       </li>
       <li style="display: flex">
-        <a href="#accreditations" class="scard" style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); min-height: 320px; box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
+        <a href="#accreditations" class="scard" style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
           <p class="serif" style="margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-6xl); line-height: var(--lh-tight)">9</p>
           <p style="margin: 0; font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-body)">ACCA exam exemptions, the maximum available to graduates of an accredited degree</p>
-          <p style="margin: auto 0 0; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>ACCA accreditation</span><span aria-hidden="true" style="flex: none; width: var(--space-lg); height: var(--space-lg); border-radius: var(--radius-button); background: var(--purple-400); color: var(--surface-foreground-strong); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
+          <p style="margin: auto 0 0; padding-top: calc(var(--space-md) - var(--space-xs)); min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>ACCA accreditation</span><span aria-hidden="true" style="flex: none; width: var(--space-lg); height: var(--space-lg); border-radius: var(--radius-button); background: var(--purple-400); color: var(--surface-foreground-strong); display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></p>
         </a>
       </li>
       <li style="display: flex">
-        <div style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); min-height: 320px; box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); box-sizing: border-box; padding: var(--space-md); border-radius: var(--radius-teaser); background: var(--purple-100); color: var(--surface-foreground-strong); text-decoration: none">
           <p class="serif" style="margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-6xl); line-height: var(--lh-tight)">Top 10</p>
           <p style="margin: 0; font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-body)">UK university for employability</p>
-          <p style="margin: auto 0 0; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>Uni Compare, 2026</span></p>
+          <p style="margin: auto 0 0; padding-top: calc(var(--space-md) - var(--space-xs)); min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs); font-size: var(--size-xs); font-weight: var(--weight-body); color: var(--type-body)"><span>Uni Compare, 2026</span></p>
         </div>
       </li>
     </ul>
@@ -484,7 +489,7 @@ body{background:#e4dcee;overflow:hidden}
               <h4 style="margin: 0; font-size: var(--size-lg); font-weight: var(--weight-body); line-height: var(--lh-tight); color: var(--surface-foreground-strong)">{{ g.title }}</h4>
               <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ true }}"><p class="t-base" style="margin: var(--space-3xs) 0 0; font-size: var(--size-base); line-height: var(--lh-body); color: var(--type-body); font-weight: var(--weight-body)">{{ g.note }}</p></sc-if>
             </div>
-          <ul class="cols-3" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); align-items: start">
+          <ul class="cols-3" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); align-items: stretch">
             <sc-for list="{{ g.mods }}" as="m" hint-placeholder-count="6">
               <li style="background: var(--white-50); border-radius: var(--radius-teaser); padding: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-2xs); min-width: 0">
                 <div style="display: flex; gap: var(--space-2xs); flex-wrap: wrap"><span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-2xs); border-radius: var(--radius-button); background: var(--light-green); font-size: var(--size-xs); font-weight: var(--weight-body)">{{ m.credits }}</span></div>
@@ -501,7 +506,7 @@ body{background:#e4dcee;overflow:hidden}
                   </sc-if>
                 </div>
                 <sc-if value="{{ m.hasMore }}" hint-placeholder-val="{{ true }}">
-                  <button type="button" class="mod-more" aria-expanded="{{ m.expanded }}" aria-controls="{{ m.id }}" onClick="{{ m.toggle }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--surface-foreground-strong); font: var(--weight-body) var(--size-sm) var(--font-body); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer">{{ m.moreLabel }}<svg class="acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple-950)" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                  <button type="button" class="mod-more" aria-expanded="{{ m.expanded }}" aria-controls="{{ m.id }}" onClick="{{ m.toggle }}" style="align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--surface-foreground-strong); font: var(--weight-body) var(--size-sm) var(--font-body); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer">{{ m.moreLabel }}<svg class="acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple-950)" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
                 </sc-if>
               </li>
             </sc-for>
@@ -539,9 +544,9 @@ body{background:#e4dcee;overflow:hidden}
       <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="3">
         <li style="scroll-snap-align: start; min-width: 0">
           <figure style="margin: 0; display: flex; flex-direction: column; gap: 0">
-            <div style="aspect-ratio: 386 / 426; border-radius: var(--radius-teaser); overflow: hidden; background: var(--purple-100)"><img src="{{ g.src }}" alt="{{ g.alt }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ g.pos }}; display: block"></div>
+            <button type="button" class="gal-open" onClick="{{ g.open }}" aria-label="Open {{ g.title }} full screen" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-teaser)"><div style="aspect-ratio: 386 / 426; border-radius: var(--radius-teaser); overflow: hidden; background: var(--purple-100)"><img src="{{ g.src }}" alt="{{ g.alt }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ g.pos }}; display: block"></div></button>
             <figcaption style="margin-top: var(--space-sm)">
-              <h3 style="margin: 0; font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-body)">{{ g.title }}</h3>
+              <h3 class="ts-meta">{{ g.title }}</h3>
               <p class="t-sm" style="margin: var(--space-2xs) 0 0; font-size: var(--size-sm); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">{{ g.text }}</p>
             </figcaption>
           </figure>
@@ -682,7 +687,7 @@ body{background:#e4dcee;overflow:hidden}
   <div style="max-width: var(--col-12); margin: 0 auto">
     <!-- Rich text slice, Variant=Landing page (Figma 2740:49437): slice heading left, Rich text right (Content width) -->
     <div class="two-col" style="display: grid; grid-template-columns: minmax(0, 1fr) var(--content-width); gap: var(--slice-heading-pad) var(--gutter); align-items: start">
-      <h2 id="car-h" class="h2 h2-content" style="margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-4xl); line-height: var(--lh-tight)">Career prospects</h2>
+      <h2 id="car-h" class="h2 h2-content" style="margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-serif); font-size: var(--size-3xl); line-height: var(--lh-tight)">Career prospects</h2>
       <div class="t-base" style="display: flex; flex-direction: column; gap: var(--space-lg); font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">
         <div style="display: flex; flex-direction: column; gap: var(--space-sm)">
           <p style="margin: 0">A degree in Accounting and Finance from Winchester opens doors to diverse and rewarding career paths. Our graduates are sought after for their combination of technical expertise, professional exemptions, and well-developed interpersonal skills.</p>
@@ -830,11 +835,11 @@ body{background:#e4dcee;overflow:hidden}
     <ul class="pt-list" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-sm)">
       <li><a href="#" class="pt" style="display: flex; flex-direction: column; gap: var(--space-xs); text-decoration: none; color: var(--surface-foreground-strong)">
         <span class="t-img"><img src="images/team-jayne.png" alt="Photo of Jayne Little" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-teaser)"><span class="t-arrow" aria-hidden="true"><span class="t-clip"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class="a1"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class="a2"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg></span></span></span>
-        <span style="display: flex; flex-direction: column; gap: var(--space-3xs)"><span class="pt-nm" style="font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-tight)">Jayne Little</span><span class="t-sm" style="font-size: var(--size-sm); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">Programme Leader</span></span>
+        <span style="display: flex; flex-direction: column; gap: var(--space-2xs)"><span style="display: flex; flex-direction: column; gap: var(--space-3xs)"><span class="pt-nm" style="font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-tight)">Jayne Little</span><span class="ts-meta">Programme Leader</span></span><span class="t-sm" style="font-size: var(--size-sm); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">Leads the Accounting and Finance degree and is the first point of contact for students on the course.</span></span>
       </a></li>
       <li><a href="#" class="pt" style="display: flex; flex-direction: column; gap: var(--space-xs); text-decoration: none; color: var(--surface-foreground-strong)">
         <span class="t-img"><img src="images/team-lim.webp" alt="Photo of Lim Keong Teoh" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-teaser)"><span class="t-arrow" aria-hidden="true"><span class="t-clip"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class="a1"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class="a2"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg></span></span></span>
-        <span style="display: flex; flex-direction: column; gap: var(--space-3xs)"><span class="pt-nm" style="font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-tight)">Lim Keong Teoh</span><span class="t-sm" style="font-size: var(--size-sm); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">Senior Lecturer in Accounting and Taxation</span></span>
+        <span style="display: flex; flex-direction: column; gap: var(--space-2xs)"><span style="display: flex; flex-direction: column; gap: var(--space-3xs)"><span class="pt-nm" style="font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-tight)">Lim Keong Teoh</span><span class="ts-meta">Senior Lecturer in Accounting and Taxation</span></span><span class="t-sm" style="font-size: var(--size-sm); font-weight: var(--weight-body); line-height: var(--lh-body); color: var(--type-body)">Teaches taxation and financial reporting on the Accounting and Finance degree.</span></span>
       </a></li>
     </ul>
   </div>
@@ -1013,6 +1018,24 @@ body{background:#e4dcee;overflow:hidden}
 </div>
 </sc-if>
 
+<!-- Gallery lightbox (Figma Gallery slice, Variant=Lightbox) -->
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Facilities gallery" style="{{ lbStyle }}">
+  <div style="position: absolute; inset: 0; background-color: var(--purple-950); display: flex; flex-direction: column; padding: var(--slice-pad) var(--margin); box-sizing: border-box">
+    <button type="button" autoFocus onClick="{{ lbClose }}" aria-label="Close the gallery" style="position: absolute; right: var(--space-2xs); top: var(--space-2xs); width: 60px; height: 60px; border: 0; border-radius: var(--radius-button); background-color: var(--purple-400); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple-950)" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"></path></svg></button>
+    <figure style="flex: 1 1 auto; min-height: 0; margin: 0 auto; width: 100%; max-width: var(--col-12); display: flex; flex-direction: column; gap: var(--space-sm)">
+      <div style="flex: 1 1 auto; min-height: 0; position: relative"><img src="{{ lb.src }}" alt="{{ lb.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; border-radius: var(--radius-teaser)"></div>
+      <figcaption style="text-align: center; color: var(--white-50); font-size: var(--size-base); font-weight: var(--weight-body); line-height: var(--lh-tight)">{{ lb.title }}</figcaption>
+    </figure>
+    <div style="margin: var(--space-sm) auto 0; width: 100%; max-width: var(--col-12); display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm)">
+      <button type="button" onClick="{{ lbPrev }}" aria-label="Show the previous item" style="flex: none; width: 60px; height: 60px; border: 0; border-radius: var(--radius-button); background: var(--purple-400); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg style="transform: rotate(180deg)" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg></button>
+      <p aria-live="polite" style="margin: 0; color: var(--purple-300); font-size: var(--size-sm); font-weight: var(--weight-body); text-align: center">{{ lbCounter }}</p>
+      <button type="button" onClick="{{ lbNext }}" aria-label="Show the next item" style="flex: none; width: 60px; height: 60px; border: 0; border-radius: var(--radius-button); background: var(--purple-400); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(0.8 1.6)" d="M 19.344 8.162 C 18.385 7.613 17.401 6.836 16.501 5.932 C 15.601 5.027 14.829 4.039 14.277 3.076 C 13.717 2.095 13.454 1.242 13.454 0.591 L 13.454 0 L 11.34 0 L 11.34 0.591 C 11.34 1.757 11.798 2.983 12.444 4.115 C 13.097 5.264 13.997 6.405 15.007 7.419 C 15.516 7.934 16.068 8.416 16.628 8.855 L 0 8.855 L 0 10.959 L 16.654 10.959 C 16 11.449 15.372 11.99 14.778 12.581 C 13.776 13.587 12.876 14.736 12.214 15.885 C 11.569 17.017 11.111 18.251 11.111 19.409 L 11.111 20 L 13.224 20 L 13.224 19.409 C 13.224 18.758 13.496 17.905 14.048 16.924 C 14.591 15.961 15.372 14.973 16.272 14.068 C 17.171 13.164 18.156 12.387 19.115 11.838 C 19.905 11.39 20.609 10.959 22.4 10.959 L 22.4 8.855 C 20.295 8.855 20.04 8.559 19.336 8.154 L 19.344 8.162 Z" fill="var(--purple-950)" fill-rule="evenodd"></path></svg></button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
 <div role="region" aria-label="Your course options" style="position: sticky; bottom: 0; z-index: 30; background: var(--light-green); color: var(--surface-foreground-strong); box-shadow: 0 -6px 16px rgba(41, 22, 71, 0.14)">
   <div class="pad" style="max-width: var(--col-12); margin: 0 auto; padding: var(--space-2xs) var(--margin); display: flex; align-items: center; gap: var(--space-2xs) var(--space-2xs); flex-wrap: wrap">
     <p style="margin: 0 var(--space-3xs) 0 0; font-size: var(--size-sm); font-weight: var(--weight-strong)">Your options</p>
@@ -1099,10 +1122,13 @@ class Component extends DCLogic {
       return v === 'foundation-year' ? 'fy' : v === 'placement' ? 'yes' : 'none';
     } catch (e) { return 'none'; }
   }
+  // Gallery lightbox: opens over the visible part of the board, loops through the items
+  openLb(i) { const fr = typeof document !== 'undefined' && document.getElementById('frame'); this.setState({ lbIdx: i, lbTop: fr ? fr.scrollTop : null, lbH: fr ? fr.clientHeight : null }); }
+  stepLb(d) { const n = (this._gal || []).length; if (!n || this.state.lbIdx == null) return; this.setState({ lbIdx: (this.state.lbIdx + d + n) % n }); }
   componentDidMount() { this._pgTick = () => this.setState({ pgTick: (this.state.pgTick || 0) + 1 }); window.addEventListener('resize', this._pgTick); setTimeout(this._pgTick, 0); if (document.fonts) document.fonts.ready.then(this._pgTick); 
     SCROLLER.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll);
-    this.onKey = (e) => { if (e.key === 'Escape' && this.state.filmOpen) this.setState({ filmOpen: false }); };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.filmOpen) this.setState({ filmOpen: false }); if (this.state.lbIdx != null) { if (e.key === 'Escape') this.setState({ lbIdx: null }); else if (e.key === 'ArrowLeft') this.stepLb(-1); else if (e.key === 'ArrowRight') this.stepLb(1); } };
     window.addEventListener('keydown', this.onKey);
     // Links to a section on another tab open that tab, then scroll to the section
     this.onHash = (e) => {
@@ -1299,16 +1325,23 @@ class Component extends DCLogic {
         e.preventDefault();
         this.setState({ tab: n }, () => { const b = document.getElementById('tab-' + n); if (b) b.focus(); });
       },
-      gallery: [
+      gallery: (this._gal = [
         { src: 'images/stripe-auditorium.jpg', pos: '50% 50%', alt: 'The Stripe building, with a green roof, on the King Alfred campus', title: 'The Stripe Auditorium', text: 'Our largest auditorium seats over 300 people, with state-of-the-art audio-visual and hybrid technology.' },
         { src: 'images/west-downs-centre.jpg', pos: '45% 50%', alt: 'Aerial view of the West Downs Centre and its drum-shaped auditorium', title: 'West Downs Classroom', text: 'Teaching spaces in the award-winning West Downs Centre, home of the University of Winchester Business School.' },
         { src: 'images/west-downs-library.jpg', pos: '35% 50%', alt: 'Rows of computers and bookshelves inside West Downs library', title: 'West Downs Library', text: 'Study desks, computers and bookshelves in the library inside the West Downs Centre.' }
-      ],
+      ]).map((g, i) => Object.assign({}, g, { open: () => this.openLb(i) })),
       galDots: (() => { const p = pgOf(document.querySelector('.gal-track'), 3); const cur = Math.min(s.galIdx, p.views - 1); return Array.from({ length: p.views }, (_, i) => ({ style: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (i === cur ? 'var(--purple-950)' : 'var(--purple-200)') + ';' })); })(),
       galCtrlStyle: 'display: ' + (pgOf(document.querySelector('.gal-track'), 3).views > 1 ? 'flex' : 'none') + '; margin-top: var(--space-lg); align-items: center; justify-content: space-between; gap: var(--space-sm)',
       galScroll: (e) => { const i = pgAt(e.currentTarget); if (i !== this.state.galIdx) this.setState({ galIdx: i }); },
-      galPrev: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); t.scrollBy({ left: -q.vis * q.w, behavior: 'smooth' }); } },
-      galNext: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); t.scrollBy({ left: q.vis * q.w, behavior: 'smooth' }); } },
+      galPrev: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); if (t.scrollLeft <= 2) t.scrollTo({ left: t.scrollWidth, behavior: 'smooth' }); else t.scrollBy({ left: -q.vis * q.w, behavior: 'smooth' }); } },
+      galNext: () => { const t = document.querySelector('.gal-track'); if (t) { const q = pgOf(t, 1); if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 2) t.scrollTo({ left: 0, behavior: 'smooth' }); else t.scrollBy({ left: q.vis * q.w, behavior: 'smooth' }); } },
+      lbOpen: s.lbIdx != null,
+      lb: this._gal[s.lbIdx || 0],
+      lbCounter: 'Item ' + ((s.lbIdx || 0) + 1) + ' of ' + this._gal.length,
+      lbStyle: 'z-index: 210; ' + (true ? 'position: fixed; inset: 0;' : 'position: absolute; left: 0; right: 0; top: ' + s.lbTop + 'px; height: ' + (s.lbH || 832) + 'px;'),
+      lbClose: () => this.setState({ lbIdx: null }),
+      lbPrev: () => this.stepLb(-1),
+      lbNext: () => this.stepLb(1),
       filmOpen: s.filmOpen,
       openFilm: () => { const fr = typeof document !== 'undefined' && document.getElementById('frame'); this.setState({ filmOpen: true, filmTop: fr ? fr.scrollTop : null }); },
       filmStyle: 'z-index: 200; ' + (s.filmTop == null ? 'position: fixed; inset: 0;' : 'position: absolute; left: 0; right: 0; top: ' + s.filmTop + 'px; height: 832px;'),
